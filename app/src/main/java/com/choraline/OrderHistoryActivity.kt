@@ -42,7 +42,6 @@ class OrderHistoryActivity : BaseActivity(), View.OnClickListener, SwipeRefreshL
         setContentView(R.layout.activity_order_history)
         context=this@OrderHistoryActivity
         toolbar = findViewById(R.id.toolbar)
-        visit_web_ib = findViewById(R.id.visit_web_ib)
         tootlbar_imgbtnShare = findViewById(R.id.tootlbar_imgbtnShare)
         orderhistory_swiperefreshlayout = findViewById(R.id.orderhistory_swiperefreshlayout)
         toolbar_title = findViewById(R.id.toolbar_title)
@@ -66,10 +65,7 @@ class OrderHistoryActivity : BaseActivity(), View.OnClickListener, SwipeRefreshL
 
         orderhistory_swiperefreshlayout!!.setOnRefreshListener(this)
         tootlbar_imgbtnShare!!.setOnClickListener(this)
-        visit_web_ib!!.setOnClickListener{
-            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.choraline.com/"))
-            startActivity(browserIntent)
-        }
+
         //Utility!!.showSnakeBar(layoutParent, "Under Development")
         getOrderHistory()
     }

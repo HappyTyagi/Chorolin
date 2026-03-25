@@ -212,12 +212,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, SwipeRefreshLayout.On
             }
 
 
-            R.id.visit_web -> {
-                val browserIntent =
-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://www.choraline.com/"))
-                startActivity(browserIntent)
 
-            }
 
         }
         drawer!!.closeDrawers()
@@ -528,7 +523,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, SwipeRefreshLayout.On
 
     private fun checkForUpdateView(versionData: Int?) {
         //58
-        if (versionData!! < 68) {
+        if (versionData!! < 69) {
 //        if (versionData!! < 44) {
             val updateBottomSheet = UpdateBottomSheet()
             updateBottomSheet.show(supportFragmentManager, "UpdateBottomSheet")

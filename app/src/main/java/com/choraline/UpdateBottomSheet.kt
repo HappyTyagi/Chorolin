@@ -35,7 +35,6 @@ class UpdateBottomSheet : BottomSheetDialogFragment() {
             val updateUrl = "https://play.google.com/store/apps/details?id=com.choraline"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(updateUrl))
             startActivity(intent)
-            dismiss()
         }
     }
 }

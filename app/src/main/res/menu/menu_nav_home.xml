@@ -56,10 +56,7 @@
             android:title="@string/privacy_policy"
             android:icon="@mipmap/privacy_policy"/>
 
-        <item
-            android:id="@+id/visit_web"
-            android:title="@string/visit_web"
-            android:icon="@mipmap/web"/>
+
         <item
             android:id="@+id/action_logout"
             android:title="@string/nav_logout"

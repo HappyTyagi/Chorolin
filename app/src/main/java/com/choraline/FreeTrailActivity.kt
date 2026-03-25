@@ -222,10 +222,7 @@ class FreeTrailActivity : BaseActivity(), View.OnClickListener, NavigationView.O
                 //Utility.openBrowawer(this,Constants.PRIVACY_POLICY_URL)
             }
 
-            R.id.visit_web -> {
-                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.choraline.com/"))
-                startActivity(browserIntent)
-            }
+
         }
 
         freetrail_drawerlayout!!.closeDrawers()

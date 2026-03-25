@@ -41,6 +41,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
                     android:padding="10dp"
+                    android:visibility="gone"
                     android:src="@mipmap/web"
                     android:background="@android:color/transparent">
 

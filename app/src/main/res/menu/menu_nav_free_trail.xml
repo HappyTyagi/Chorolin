@@ -34,10 +34,7 @@
             android:icon="@mipmap/privacy_policy"/>
 
 
-        <item
-            android:id="@+id/visit_web"
-            android:title="@string/visit_web"
-            android:icon="@mipmap/web"/>
+
     </group>
 
 </menu>
