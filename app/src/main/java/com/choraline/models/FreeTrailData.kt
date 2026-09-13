@@ -37,6 +37,7 @@ class FreeTrailData : Parcelable {
     }
 
     companion object {
+        @JvmField
         val CREATOR: Parcelable.Creator<FreeTrailData> = object : Parcelable.Creator<FreeTrailData> {
 
 

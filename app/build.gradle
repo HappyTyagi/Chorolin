@@ -3,15 +3,15 @@ apply plugin: 'kotlin-android'
 
 
 android {
-    compileSdkVersion 35
+    compileSdkVersion 36
 
     namespace 'com.choraline'
     defaultConfig {
         applicationId "com.choraline"
         minSdkVersion 24
-        targetSdk 35
-        versionCode 69
-        versionName "69.0.1"
+        targetSdk 36
+        versionCode 70
+        versionName "70.0.1"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
 
@@ -19,7 +19,7 @@ android {
 
         signingConfigs {
             release {
-                storeFile file("/Users/mac/Documents/MobileApp/Android/Chorolin/keystore/choralinekey.jks")
+                storeFile rootProject.file("keystore/choralinekey.jks")
                 storePassword "Choraline@123"
                 keyAlias "Choraline"
                 keyPassword "Choraline@123"
@@ -34,11 +34,6 @@ android {
             }
         }
 
-
-    dexOptions {
-        preDexLibraries false
-        javaMaxHeapSize "2g" //4g
-    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

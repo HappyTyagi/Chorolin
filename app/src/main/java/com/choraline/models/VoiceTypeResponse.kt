@@ -15,19 +15,19 @@ class VoiceTypeResponse : Parcelable {
     @SerializedName("voicetype")
     @Expose
     var voicetype = ArrayList<FreeVoiceTypeData>()
-    val CREATOR: Parcelable.Creator<VoiceTypeResponse> = object : Parcelable.Creator<VoiceTypeResponse> {
+    companion object {
+        @JvmField
+        val CREATOR: Parcelable.Creator<VoiceTypeResponse> = object : Parcelable.Creator<VoiceTypeResponse> {
+            override fun createFromParcel(`in`: Parcel): VoiceTypeResponse {
+                val instance = VoiceTypeResponse()
+                `in`.readList(instance.voicetype, FreeVoiceTypeData::class.java.classLoader)
+                return instance
+            }
 
-
-        override fun createFromParcel(`in`: Parcel): VoiceTypeResponse {
-            val instance = VoiceTypeResponse()
-            `in`.readList(instance.voicetype, FreeVoiceTypeData::class.java!!.getClassLoader())
-            return instance
+            override fun newArray(size: Int): Array<VoiceTypeResponse?> {
+                return arrayOfNulls(size)
+            }
         }
-
-        override fun newArray(size: Int): Array<VoiceTypeResponse?> {
-            return arrayOfNulls<VoiceTypeResponse>(size)
-        }
-
     }
 
 

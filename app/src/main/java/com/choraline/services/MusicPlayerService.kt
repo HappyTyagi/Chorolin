@@ -276,8 +276,9 @@ class MusicPlayerService : Service(), MediaPlayer.OnPreparedListener, MediaPlaye
     fun go() {
         mState = State.Playing
         player!!.start()
-        if (player!!.isPlaying)
-        player!!.setPlaybackParams(player!!.getPlaybackParams().setSpeed(AppController.mAppController!!.getPitch()));
+        if (player!!.isPlaying) {
+            player!!.setPlaybackParams(player!!.playbackParams.setSpeed(AppController.mAppController!!.getPitch()))
+        }
 
 
         showNotification()
@@ -301,8 +302,9 @@ class MusicPlayerService : Service(), MediaPlayer.OnPreparedListener, MediaPlaye
 
     fun setPich() {
              try {
-                 if (player!=null&&player!!.isPlaying)
-                 player!!.setPlaybackParams(player!!.getPlaybackParams().setSpeed(AppController.mAppController!!.getPitch()));
+                 if (player != null && player!!.isPlaying) {
+                     player!!.setPlaybackParams(player!!.playbackParams.setSpeed(AppController.mAppController!!.getPitch()))
+                 }
              }catch (e:IllegalStateException)
              {
                  e.printStackTrace()

@@ -70,8 +70,9 @@ class WelcomActivity : BaseActivity(), View.OnClickListener, APIListener{
 
                 builder.create()
                 builder.show()
-            }else
-            getFreeTrail()
+            } else {
+                getFreeTrail()
+            }
 
         }
         else if(v===btnLogin)
