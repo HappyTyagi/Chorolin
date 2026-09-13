@@ -36,6 +36,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.android.billingclient.api.PendingPurchasesParams
 import com.braintreepayments.api.*
 import com.braintreepayments.cardform.view.CardForm
 import com.choraline.adapters.BasketListAdapter
@@ -121,7 +122,11 @@ class BasketActivity : BaseActivity(), View.OnClickListener, APIListener, DropIn
 
     fun initBilling(context: Context) {
         billingClient = BillingClient.newBuilder(context)
-            .enablePendingPurchases()
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder()
+                    .enableOneTimeProducts()
+                    .build()
+            )
             .setListener(purchaseListener)
             .build()
 
@@ -252,7 +257,9 @@ class BasketActivity : BaseActivity(), View.OnClickListener, APIListener, DropIn
                 )
                 .build()
 
-            billingClient.queryProductDetailsAsync(query) { result, detailsList ->
+            billingClient.queryProductDetailsAsync(query) { result, productDetailsResult ->
+
+                val detailsList = productDetailsResult.productDetailsList
 
                 Log.e("BILLING1", result.toString())
                 Log.e("BILLING1", detailsList.toString())
@@ -795,5 +802,4 @@ class BasketActivity : BaseActivity(), View.OnClickListener, APIListener, DropIn
 
 
 }
-
 
