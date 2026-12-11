@@ -523,7 +523,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, SwipeRefreshLayout.On
 
     private fun checkForUpdateView(versionData: Int?) {
         //58
-        if (versionData!! < 70) {
+        if (versionData!! < 71) {
 //        if (versionData!! < 44) {
             val updateBottomSheet = UpdateBottomSheet()
             updateBottomSheet.show(supportFragmentManager, "UpdateBottomSheet")
